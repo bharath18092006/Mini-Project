@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}AirQuality AI | Home{% endblock %}
+
+{% block content %}
+<div class="home-shell">
+    <section class="home-full home-hero hero" id="hero">
+        <div class="home-center">
+            <h1>India Air Quality Prediction</h1>
+            <p>AI-Powered PM2.5 Level Forecasting for Better Health Decisions</p>
+            <div class="home-cards">
+                <article class="home-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>{{ model_name or 'Random Forest' }}</h3>
+                    <small>ML Algorithm</small>
+                </article>
+                <article class="home-card">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h3>{{ '%.2f'|format(metrics.get('accuracy_percent', 0)) }}%</h3>
+                    <small>R<sup>2</sup> Score</small>
+                </article>
+                <article class="home-card">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Real-time</h3>
+                    <small>Predictions</small>
+                </article>
+            </div>
+            <div class="home-actions">
+                <a href="{{ url_for('prediction') }}" class="btn btn-primary ripple-btn">Make Prediction</a>
+                <a href="{{ url_for('visualization') }}" class="btn btn-secondary">View Analytics</a>
+            </div>
+            <div class="hero-scroll">
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-full section-light">
+        <div class="home-content">
+            <h2 class="section-title">Key Features</h2>
+            <div class="section-line">
+            </div>
+            <div class="feature-grid">
+                <article class="glass feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>AI-Powered Predictions</h3>
+                    <p>Using {{ model_name or 'Random Forest' }} with {{ '%.2f'|format(metrics.get('accuracy_percent', 0)) }}% R<sup>2</sup> on the held-out test split</p>
+                </article>
+                <article class="glass feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>Interactive Visualizations</h3>
+                    <p>Explore air quality trends with dynamic charts and graphs</p>
+                </article>
+                <article class="glass feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3>State-wise Analysis</h3>
+                    <p>Compare pollution levels across different Indian states</p>
+                </article>
+                <article class="glass feature-card">
+                    <div class="feature-icon"><i class="fa-regular fa-clock"></i></div>
+                    <h3>Real-time Results</h3>
+                    <p>Get instant predictions with visual health impact indicators</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-full section-light section-work">
+        <div class="home-content">
+            <h2 class="section-title">How It Works</h2>
+            <div class="section-line"></div>
+            <div class="work-grid">
+                <article class="work-card">
+                    <span>1</span>
+                    <h3>Input Parameters</h3>
+                    <p>Enter pollutant values like SO2, NO2, RSPM, and SPM</p>
+                </article>
+                <article class="work-card">
+                    <span>2</span>
+                    <h3>AI Processing</h3>
+                    <p>{{ model_name or 'Random Forest model' }} analyzes pollutant patterns and historical context</p>
+                </article>
+                <article class="work-card">
+                    <span>3</span>
+                    <h3>Get Prediction</h3>
+                    <p>Receive PM2.5 prediction with AQI category</p>
+                </article>
+                <article class="work-card">
+                    <span>4</span>
+                    <h3>Visual Results</h3>
+                    <p>View results in interactive charts and graphs</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-full section-metrics">
+        <div class="home-content">
+            <div class="metric-grid">
+                <article class="metric-card glass">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h3 class="counter" data-target="{{ '%.2f'|format(metrics.get('accuracy_percent', 0)) }}">0</h3>
+                    <p>Model Accuracy (R2 Score)</p>
+                </article>
+                <article class="metric-card glass">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3>{{ '%.2f'|format(metrics.get('rmse', 0)) }}</h3>
+                    <p>RMSE Score</p>
+                </article>
+                <article class="metric-card glass">
+                    <i class="fa-solid fa-crosshairs"></i>
+                    <h3>{{ '%.2f'|format(metrics.get('mae', 0)) }}</h3>
+                    <p>MAE Score</p>
+                </article>
+                <article class="metric-card glass">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>{{ algorithms|length if algorithms else 5 }}</h3>
+                    <p>ML Algorithms Compared</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-full section-cta">
+        <div class="home-content cta-block">
+            <h2>Ready to Predict Air Quality?</h2>
+            <p>Get instant PM2.5 predictions with our AI-powered system</p>
+            <a href="{{ url_for('prediction') }}" class="btn btn-primary ripple-btn">Start Predicting Now</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

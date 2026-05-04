@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}AirQuality AI | About{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+    <div class="container about-hero-inner">
+        <h1>About This Project</h1>
+        <p>Understanding Air Quality Prediction with Machine Learning</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-two-col">
+        <article class="about-copy">
+            <h2>What is This Project?</h2>
+            <p>
+                The India Air Quality Prediction system is an advanced machine learning application designed to forecast PM2.5 (Particulate Matter 2.5) levels based on various environmental pollutants. This project uses historical air quality data from across India to train a {{ model_name or 'Random Forest regression model' }}.
+            </p>
+            <p>
+                PM2.5 refers to tiny particles in the air that are 2.5 microns or less in diameter. These particles can penetrate deep into the lungs and even enter the bloodstream, posing serious health risks.
+            </p>
+        </article>
+        <article class="health-impact-card">
+            <i class="fa-solid fa-lungs"></i>
+            <h3>Health Impact</h3>
+            <p>PM2.5 monitoring helps protect public health</p>
+        </article>
+    </div>
+</section>
+
+<section class="about-section">
+    <h2 class="about-title">Algorithm Comparison</h2>
+    <div class="about-title-line"></div>
+    <div class="algo-table-wrap">
+        <table class="algo-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>R2 Score (Test)</th>
+                    <th>RMSE (Test)</th>
+                    <th>MAE (Test)</th>
+                    <th>Training Time (s)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for name, stats in ranked_algorithms %}
+                <tr class="{{ 'winner-row' if loop.first else '' }}">
+                    <td>{% if loop.first %}<i class="fa-solid fa-trophy"></i> {% endif %}{{ name }}</td>
+                    <td>{{ '%.4f'|format(stats.get('r2', 0)) }}</td>
+                    <td>{{ '%.4f'|format(stats.get('rmse', 0)) }}</td>
+                    <td>{{ '%.4f'|format(stats.get('mae', 0)) }}</td>
+                    <td>{{ '%.2f'|format(stats.get('training_seconds', 0)) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="about-section">
+    <h2 class="about-title">Technology Stack</h2>
+    <div class="about-title-line"></div>
+    <div class="stack-grid">
+        <article class="stack-card">
+            <i class="fa-brands fa-python"></i>
+            <h3>Python</h3>
+            <p>Core Programming Language</p>
+        </article>
+        <article class="stack-card">
+            <i class="fa-solid fa-flask"></i>
+            <h3>Flask</h3>
+            <p>Web Framework</p>
+        </article>
+        <article class="stack-card">
+            <i class="fa-solid fa-brain"></i>
+            <h3>Scikit-learn</h3>
+            <p>Machine Learning</p>
+        </article>
+        <article class="stack-card">
+            <i class="fa-solid fa-table-cells-large"></i>
+            <h3>Pandas</h3>
+            <p>Data Processing</p>
+        </article>
+        <article class="stack-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Chart.js</h3>
+            <p>Data Visualization</p>
+        </article>
+        <article class="stack-card">
+            <i class="fa-brands fa-html5"></i>
+            <h3>HTML/CSS/JS</h3>
+            <p>Frontend Technologies</p>
+        </article>
+    </div>
+</section>
+
+<section class="about-section aqi-section">
+    <h2 class="about-title">AQI Categories</h2>
+    <div class="about-title-line"></div>
+    <div class="aqi-grid">
+        <article class="aqi-card good">
+            <h3>Good (0-30)</h3>
+            <p>Air quality is satisfactory, and air pollution poses little or no risk.</p>
+        </article>
+        <article class="aqi-card satisfactory">
+            <h3>Satisfactory (31-60)</h3>
+            <p>Air quality is acceptable. However, there may be a risk for some people.</p>
+        </article>
+        <article class="aqi-card moderate">
+            <h3>Moderate (61-90)</h3>
+            <p>Members of sensitive groups may experience health effects.</p>
+        </article>
+        <article class="aqi-card poor">
+            <h3>Poor (91-120)</h3>
+            <p>The risk of health effects is increased for everyone.</p>
+        </article>
+        <article class="aqi-card very-poor">
+            <h3>Very Poor (121-250)</h3>
+            <p>Health warning: everyone is more likely to be affected.</p>
+        </article>
+        <article class="aqi-card severe">
+            <h3>Severe (250+)</h3>
+            <p>Health alert: Everyone may experience serious health effects.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}
+

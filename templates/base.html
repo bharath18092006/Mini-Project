@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AirQuality AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <header class="app-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('home') }}" class="brand">
+                <i class="fa-solid fa-wind brand-icon"></i>
+                <span>AirQuality AI</span>
+            </a>
+            <div class="nav-metric">
+                <span>{{ global_model_name|default('Random Forest', true) }}</span>
+                <strong>{{ '%.2f'|format((global_metrics|default({}, true)).get('accuracy_percent', 0)) }}% accuracy</strong>
+            </div>
+            <nav class="main-nav">
+                <a href="{{ url_for('home') }}" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('about') }}" class="{% if active_page == 'about' %}active{% endif %}">About</a>
+                <a href="{{ url_for('visualization') }}" class="{% if active_page == 'visualization' %}active{% endif %}">Visualization</a>
+                <a href="{{ url_for('prediction') }}" class="{% if active_page == 'prediction' %}active{% endif %}">Prediction</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="{% if active_page == 'home' %}home-main{% else %}container app-main{% endif %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h4><i class="fa-solid fa-wind"></i> AirQuality AI</h4>
+                <p>Predicting air quality for a healthier tomorrow using advanced machine learning.</p>
+                <p><strong>Current model accuracy:</strong> {{ '%.2f'|format((global_metrics|default({}, true)).get('accuracy_percent', 0)) }}%</p>
+            </div>
+            <div>
+                <h5>Quick Links</h5>
+                <a href="{{ url_for('home') }}">Home | </a>
+                <a href="{{ url_for('about') }}">About | </a>
+                <a href="{{ url_for('visualization') }}">Visualization | </a>
+                <a href="{{ url_for('prediction') }}">Prediction</a>
+            </div>
+            <div>
+                <h5>Contact</h5>
+                <p><i class="fa-solid fa-envelope"></i> d32039814@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> +91 6379754684</p>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 AirQuality AI | All rights reserved | Developed by ABD</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

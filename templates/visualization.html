@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}AirQuality AI | Visualization{% endblock %}
+
+{% block content %}
+<section class="viz-hero">
+    <div class="container viz-hero-inner">
+        <h1>Data Visualization</h1>
+        <p>Interactive Charts and Analytics for Air Quality Data</p>
+    </div>
+</section>
+
+<section class="viz-stats-grid">
+    <article class="viz-stat-card so2">
+        <div class="viz-stat-icon"><i class="fa-solid fa-smog"></i></div>
+        <div class="viz-stat-copy">
+            <h3>{{ '%.2f'|format(chart_data.avg_pollutants.SO2) }}</h3>
+            <p>SO2 Average (ug/m3)</p>
+            <small>Max: {{ '%.2f'|format(chart_data.max_pollutants.SO2) }}</small>
+        </div>
+    </article>
+    <article class="viz-stat-card no2">
+        <div class="viz-stat-icon"><i class="fa-solid fa-wind"></i></div>
+        <div class="viz-stat-copy">
+            <h3>{{ '%.2f'|format(chart_data.avg_pollutants.NO2) }}</h3>
+            <p>NO2 Average (ug/m3)</p>
+            <small>Max: {{ '%.2f'|format(chart_data.max_pollutants.NO2) }}</small>
+        </div>
+    </article>
+    <article class="viz-stat-card pm25">
+        <div class="viz-stat-icon"><i class="fa-solid fa-cloud"></i></div>
+        <div class="viz-stat-copy">
+            <h3>{{ '%.2f'|format(chart_data.avg_pollutants['PM2.5']) }}</h3>
+            <p>PM2.5 Average (ug/m3)</p>
+            <small>Max: {{ '%.2f'|format(chart_data.max_pollutants['PM2.5']) }}</small>
+        </div>
+    </article>
+</section>
+
+<section class="viz-chart-grid">
+    <article class="viz-chart-card">
+        <h3><i class="fa-solid fa-map-location-dot"></i> Top 10 States by Pollution Levels</h3>
+        <p>Average pollutant concentrations across Indian states</p>
+        <div class="viz-canvas-wrap">
+            <canvas id="statesBarChart"></canvas>
+        </div>
+    </article>
+    <article class="viz-chart-card">
+        <h3><i class="fa-solid fa-calendar-days"></i> Yearly Pollution Trends</h3>
+        <p>Historical trends of air pollutants over the years</p>
+        <div class="viz-canvas-wrap">
+            <canvas id="yearlyLineChart"></canvas>
+        </div>
+    </article>
+    <article class="viz-chart-card">
+        <h3><i class="fa-solid fa-chart-line"></i> Monthly Pollution Patterns</h3>
+        <p>Average pollution levels throughout the year</p>
+        <div class="viz-canvas-wrap">
+            <canvas id="monthlyLineChart"></canvas>
+        </div>
+    </article>
+    <article class="viz-chart-card">
+        <h3><i class="fa-solid fa-scale-balanced"></i> Pollutant Distribution Comparison</h3>
+        <p>Statistical comparison of different pollutants</p>
+        <div class="viz-canvas-wrap viz-canvas-radar">
+            <canvas id="pollutantRadarChart"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="viz-insights">
+    <h2>Key Insights</h2>
+    <div class="about-title-line"></div>
+    <div class="viz-insights-grid">
+        <article class="viz-insight-card">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h3>Seasonal Variations</h3>
+            <p>Air pollution levels typically increase during winter months due to lower temperatures and reduced wind speeds.</p>
+        </article>
+        <article class="viz-insight-card">
+            <i class="fa-solid fa-city"></i>
+            <h3>Urban Impact</h3>
+            <p>Metropolitan areas show significantly higher pollution levels compared to rural regions, primarily due to vehicular emissions.</p>
+        </article>
+        <article class="viz-insight-card">
+            <i class="fa-solid fa-industry"></i>
+            <h3>Industrial Zones</h3>
+            <p>Industrial areas exhibit elevated levels of SO2 and NO2, indicating the impact of manufacturing activities.</p>
+        </article>
+        <article class="viz-insight-card">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            <h3>Long-term Trends</h3>
+            <p>PM2.5 levels have shown concerning upward trends in recent years, requiring urgent policy interventions.</p>
+        </article>
+    </div>
+</section>
+
+<script id="visualization-data" type="application/json">{{ chart_data | tojson }}</script>
+{% endblock %}
